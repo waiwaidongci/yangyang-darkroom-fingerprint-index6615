@@ -1,0 +1,87 @@
+{
+  "seed": "starter-data",
+  "rows": [
+    {
+      "id": "br-42-17-r3",
+      "roll": "br-42",
+      "frame": 17,
+      "revision": 3,
+      "scan_file": "br42-f17-r3.tif",
+      "tiles": [
+        {
+          "hash": "0000000000000000"
+        },
+        {
+          "hash": "1234567890abcdef"
+        },
+        {
+          "hash": "2929292929292929"
+        }
+      ]
+    },
+    {
+      "id": "br-42-17-r2",
+      "roll": "br-42",
+      "frame": 17,
+      "revision": 2,
+      "scan_file": "br42-f17-r2.tif",
+      "tiles": [
+        {
+          "hash": "0000000000000000"
+        },
+        {
+          "hash": "1234567890abcdee"
+        },
+        {
+          "hash": "2929292929292939"
+        }
+      ]
+    },
+    {
+      "id": "br-42-18-r1",
+      "roll": "br-42",
+      "frame": 18,
+      "revision": 1,
+      "scan_file": "br42-f18-r1.tif",
+      "tiles": [
+        {
+          "hash": "d9d9d9d9d9d9d9d9"
+        },
+        {
+          "hash": "ffffffffffffffff"
+        }
+      ]
+    },
+    {
+      "id": "gh-11-05-r1",
+      "roll": "gh-11",
+      "frame": 5,
+      "revision": 1,
+      "scan_file": "gh11-f05-r1.tif",
+      "tiles": [
+        {
+          "hash": "2929292929292929"
+        },
+        {
+          "hash": "1234567890abcdef"
+        }
+      ]
+    },
+    {
+      "id": "br-42-damage",
+      "roll": "br-42",
+      "frame": 19,
+      "revision": 1,
+      "scan_file": "br42-f19-r1.tif",
+      "tiles": [
+        {
+          "hash": "12ab"
+        },
+        {
+          "hash": "2929292929292929"
+        }
+      ]
+    },
+    null
+  ]
+}

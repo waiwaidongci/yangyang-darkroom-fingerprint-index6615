@@ -1,0 +1,370 @@
+[
+  {
+    "action": "stage-rows",
+    "data": {
+      "draft": "initial-source",
+      "base_generation": 0,
+      "rows": [
+        {
+          "id": "br-42-17-r3",
+          "roll": "br-42",
+          "frame": 17,
+          "revision": 3,
+          "scan_file": "br42-f17-r3.tif",
+          "tiles": [
+            {
+              "hash": "0000000000000000"
+            },
+            {
+              "hash": "1234567890abcdef"
+            },
+            {
+              "hash": "2929292929292929"
+            }
+          ]
+        },
+        {
+          "id": "br-42-17-r2",
+          "roll": "br-42",
+          "frame": 17,
+          "revision": 2,
+          "scan_file": "br42-f17-r2.tif",
+          "tiles": [
+            {
+              "hash": "0000000000000000"
+            },
+            {
+              "hash": "1234567890abcdee"
+            },
+            {
+              "hash": "2929292929292939"
+            }
+          ]
+        },
+        {
+          "id": "br-42-18-r1",
+          "roll": "br-42",
+          "frame": 18,
+          "revision": 1,
+          "scan_file": "br42-f18-r1.tif",
+          "tiles": [
+            {
+              "hash": "d9d9d9d9d9d9d9d9"
+            },
+            {
+              "hash": "ffffffffffffffff"
+            }
+          ]
+        },
+        {
+          "id": "gh-11-05-r1",
+          "roll": "gh-11",
+          "frame": 5,
+          "revision": 1,
+          "scan_file": "gh11-f05-r1.tif",
+          "tiles": [
+            {
+              "hash": "2929292929292929"
+            },
+            {
+              "hash": "1234567890abcdef"
+            }
+          ]
+        },
+        {
+          "id": "br-42-damage",
+          "roll": "br-42",
+          "frame": 19,
+          "revision": 1,
+          "scan_file": "br42-f19-r1.tif",
+          "tiles": [
+            {
+              "hash": "12ab"
+            },
+            {
+              "hash": "2929292929292929"
+            }
+          ]
+        },
+        null
+      ]
+    },
+    "expect": {
+      "base_generation": 0
+    }
+  },
+  {
+    "action": "inspect-draft",
+    "data": {
+      "draft": "initial-source"
+    }
+  },
+  {
+    "action": "publish",
+    "data": {
+      "draft": "initial-source",
+      "expected_generation": 0
+    },
+    "expect": {
+      "generation": 1,
+      "item_count": 4
+    }
+  },
+  {
+    "action": "match-film-frame",
+    "data": {
+      "query": {
+        "roll": "br-42",
+        "tiles": [
+          {
+            "hash": "1234567890abcdef"
+          },
+          {
+            "hash": "2929292929292929"
+          }
+        ],
+        "max_error_percent": 8
+      },
+      "save_receipt": true
+    },
+    "expect": {
+      "generation": 1,
+      "gate_epoch": 0,
+      "decision": {
+        "verification": "located",
+        "scan": "br42-f17-r3.tif",
+        "matches": [
+          {
+            "scan": "br42-f17-r3.tif",
+            "roll": "br-42",
+            "frame": 17,
+            "revision": 3,
+            "offset": 1,
+            "direction": "forward",
+            "flipped_bits": 0,
+            "compared_bits": 128,
+            "tiles": 2
+          }
+        ],
+        "used": [
+          "br-42-17-r3"
+        ]
+      }
+    }
+  },
+  {
+    "action": "exclude",
+    "data": {
+      "id": "br-42-17-r3",
+      "expected_epoch": 0,
+      "reason": "源记录核对期间暂停使用"
+    },
+    "expect": {
+      "epoch": 1,
+      "excluded": true
+    }
+  },
+  {
+    "action": "match-film-frame",
+    "data": {
+      "query": {
+        "roll": "br-42",
+        "tiles": [
+          {
+            "hash": "1234567890abcdef"
+          },
+          {
+            "hash": "2929292929292929"
+          }
+        ],
+        "max_error_percent": 8
+      }
+    },
+    "expect": {
+      "generation": 1,
+      "gate_epoch": 1,
+      "decision": {
+        "verification": "located",
+        "scan": "br42-f17-r2.tif",
+        "matches": [
+          {
+            "scan": "br42-f17-r2.tif",
+            "roll": "br-42",
+            "frame": 17,
+            "revision": 2,
+            "offset": 1,
+            "direction": "forward",
+            "flipped_bits": 2,
+            "compared_bits": 128,
+            "tiles": 2
+          }
+        ],
+        "used": [
+          "br-42-17-r2"
+        ]
+      }
+    }
+  },
+  {
+    "action": "match-film-frame",
+    "data": {
+      "query": {
+        "roll": "br-42",
+        "tiles": [
+          {
+            "hash": "1234567890abcdef"
+          },
+          {
+            "hash": "2929292929292929"
+          }
+        ],
+        "max_error_percent": 8
+      },
+      "expected_epoch": 0
+    },
+    "error": 409
+  },
+  {
+    "action": "stage-rows",
+    "data": {
+      "draft": "withdraw-item",
+      "base_generation": 1,
+      "rows": [
+        {
+          "id": "br-42-17-r3",
+          "op": "withdraw"
+        }
+      ]
+    },
+    "expect": {
+      "base_generation": 1
+    }
+  },
+  {
+    "action": "publish",
+    "data": {
+      "draft": "withdraw-item",
+      "expected_generation": 1
+    },
+    "expect": {
+      "generation": 2,
+      "item_count": 3
+    }
+  },
+  {
+    "action": "rollback",
+    "data": {
+      "expected_generation": 2,
+      "target_generation": 1
+    },
+    "expect": {
+      "generation": 3,
+      "source_generation": 1
+    }
+  },
+  {
+    "action": "match-film-frame",
+    "data": {
+      "query": {
+        "roll": "br-42",
+        "tiles": [
+          {
+            "hash": "1234567890abcdef"
+          },
+          {
+            "hash": "2929292929292929"
+          }
+        ],
+        "max_error_percent": 8
+      }
+    },
+    "expect": {
+      "generation": 3,
+      "gate_epoch": 1,
+      "decision": {
+        "verification": "located",
+        "scan": "br42-f17-r2.tif",
+        "matches": [
+          {
+            "scan": "br42-f17-r2.tif",
+            "roll": "br-42",
+            "frame": 17,
+            "revision": 2,
+            "offset": 1,
+            "direction": "forward",
+            "flipped_bits": 2,
+            "compared_bits": 128,
+            "tiles": 2
+          }
+        ],
+        "used": [
+          "br-42-17-r2"
+        ]
+      }
+    }
+  },
+  {
+    "action": "restore",
+    "data": {
+      "id": "br-42-17-r3",
+      "expected_epoch": 1,
+      "reason": "数据所有方复核确认可用"
+    },
+    "expect": {
+      "epoch": 2,
+      "excluded": false
+    }
+  },
+  {
+    "action": "match-film-frame",
+    "data": {
+      "query": {
+        "roll": "br-42",
+        "tiles": [
+          {
+            "hash": "1234567890abcdef"
+          },
+          {
+            "hash": "2929292929292929"
+          }
+        ],
+        "max_error_percent": 8
+      }
+    },
+    "expect": {
+      "generation": 3,
+      "gate_epoch": 2,
+      "decision": {
+        "verification": "located",
+        "scan": "br42-f17-r3.tif",
+        "matches": [
+          {
+            "scan": "br42-f17-r3.tif",
+            "roll": "br-42",
+            "frame": 17,
+            "revision": 3,
+            "offset": 1,
+            "direction": "forward",
+            "flipped_bits": 0,
+            "compared_bits": 128,
+            "tiles": 2
+          }
+        ],
+        "used": [
+          "br-42-17-r3"
+        ]
+      }
+    }
+  },
+  {
+    "action": "coverage",
+    "data": {
+      "generation": 3,
+      "window": 20
+    },
+    "expect": {
+      "current_generation": 3,
+      "current_gate_epoch": 2
+    }
+  }
+]
